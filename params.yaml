@@ -6,3 +6,6 @@ entrainement:
   max_depth: 12          # profondeur maximale
 validation:
   seuil_f1: 0.82         # sous ce seuil, le modele est refuse
+defi:
+  taille_max_mo: 2.0
+  latence_max_ms: 7.9
