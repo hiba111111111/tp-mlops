@@ -22,4 +22,4 @@ Logistique + log(montant) : F1 0.8593. EBM : F1 0.8538.
 - Les contrefactuels supposent que les autres variables restent inchangees.
 - Une fuite de donnees (colonne connue apres coup) peut gonfler le F1 : controle automatique de l'importance a chaque reentrainement.
 ## Revue
-Auteurs : Prenom Nom, Prenom Nom - revue prevue dans 6 mois.
+Auteurs : Berni Hiba - revue prevue dans 6 mois.
