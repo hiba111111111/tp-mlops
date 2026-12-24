@@ -6,6 +6,7 @@ from sklearn.metrics import f1_score
 budget = int(sys.argv[1]) if len(sys.argv) > 1 else 60 # secondes de calcul
 df = pd.read_csv('data/transactions.csv')
 X, y = df.drop(columns='fraude'), df['fraude']
+X.columns = X.columns.astype(object)  # pandas 3 : FLAML 2.7 refuse un index de colonnes de type str
 Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, random_state=42)
 
 t0 = time.time()

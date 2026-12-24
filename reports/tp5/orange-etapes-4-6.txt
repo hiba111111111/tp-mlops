@@ -1,0 +1,23 @@
+File : 5000 instances, 4 features + cible fraude ('0', '1')
+Data Sampler : 3750 | 1250 - fraudes en test : 142
+Etape 5 - Test and Score (Test on test data, target = 1), reglages par defaut
+Model                     AUC     CA     F1   Prec Recall
+Logistic Regression     0.979  0.952  0.781  0.811  0.754
+kNN                     0.825  0.904  0.478  0.625  0.387
+Tree                    0.845  0.950  0.756  0.857  0.676
+Random Forest           0.977  0.958  0.813  0.831  0.796
+Gradient Boosting       0.989  0.965  0.837  0.883  0.796
+Etape 6 - apres normalisation du kNN et Random Forest a 100 arbres
+Model                     AUC     CA     F1   Prec Recall
+Logistic Regression     0.979  0.952  0.781  0.811  0.754
+kNN                     0.964  0.951  0.780  0.800  0.761
+Tree                    0.845  0.950  0.756  0.857  0.676
+Random Forest           0.984  0.963  0.833  0.858  0.810
+Gradient Boosting       0.989  0.965  0.837  0.883  0.796
+Confusion Matrix - Gradient Boosting (1 250 lignes de test)
+          predit 0  predit 1  total
+reel 0       1093        15   1108
+reel 1         29       113    142
+113 fraudes detectees sur 142 ; 29 fraudes manquees ; 15 fausses alertes
+Save Model : models/fraude-gb.pkcls, 138 Ko
+rechargement : predictions identiques = True

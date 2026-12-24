@@ -1,0 +1,17 @@
+> python src/automl.py 10
+budget 10 s | modele lgbm  | F1 0.8514
+config {'n_estimators': 25, 'num_leaves': 4, 'min_child_samples': 7, 'learning_rate': np.float64(0.40106881032023267), 'log_max_bin': 10, 'colsample_bytree': np.float64(0.8591464191448509), 'reg_alpha': 0.0009765625, 'reg_lambda': np.float64(0.1458645420529982)}
+> python src/automl.py 60
+budget 60 s | modele xgboost  | F1 0.8359
+config {'n_estimators': 57, 'max_leaves': 6, 'min_child_weight': np.float64(2.053824126632482), 'learning_rate': np.float64(0.6115291712980646), 'subsample': 1.0, 'colsample_bylevel': np.float64(0.508550359279992), 'colsample_bytree': np.float64(0.7208090706891741), 'reg_alpha': np.float64(0.0017607866203119683), 'reg_lambda': np.float64(0.5158699674576049)}
+> python src/automl.py 120
+budget 120 s | modele lgbm  | F1 0.8636
+config {'n_estimators': 155, 'num_leaves': 4, 'min_child_samples': 4, 'learning_rate': np.float64(0.606270151008681), 'log_max_bin': 9, 'colsample_bytree': np.float64(0.7938312393717446), 'reg_alpha': np.float64(0.004795400427163912), 'reg_lambda': np.float64(1.470535772993826)}
+
+> etape 3 : inspection (budget 60 s, log_file_name=reports/flaml.log)
+modeles essayes : ['lgbm', 'rf', 'xgboost', 'extra_tree', 'xgb_limitdepth', 'sgd', 'lrl1']
+meilleure config : {'n_estimators': 57, 'max_leaves': 6, 'min_child_weight': np.float64(2.053824126632482), 'learning_rate': np.float64(0.6115291712980646), 'subsample': 1.0, 'colsample_bylevel': np.float64(0.508550359279992), 'colsample_bytree': np.float64(0.7208090706891741), 'reg_alpha': np.float64(0.0017607866203119683), 'reg_lambda': np.float64(0.5158699674576049)}
+modele retenu : xgboost
+temps du meilleur essai : 0.12 s
+> wc -l reports/flaml.log
+7 reports/flaml.log

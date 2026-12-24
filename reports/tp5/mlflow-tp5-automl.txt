@@ -1,0 +1,4 @@
+experience tp5-automl, id 3
+flaml-10s 8a347833 | budget 10 s | modele lgbm | F1 0.8514 | duree 10.1 s
+flaml-120s d2b587e1 | budget 120 s | modele lgbm | F1 0.8636 | duree 120.5 s
+flaml-60s 63390cf9 | budget 60 s | modele xgboost | F1 0.8359 | duree 60.7 s

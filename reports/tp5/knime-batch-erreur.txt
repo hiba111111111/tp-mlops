@@ -1,0 +1,1 @@
+KNIME Batch Executor is not installed. Visit https://www.knime.com/batch-execution-in-knime to download and install the extension, then try again.

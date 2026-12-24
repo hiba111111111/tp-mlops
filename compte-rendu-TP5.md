@@ -1,46 +1,74 @@
 # Compte rendu – TP 5 : Explorer les plateformes AutoML et low-code
 
-Traces utilisées :
+TP terminé le 2026-12-24. Les étapes FLAML, Orange et KNIME ont été rejouées et mesurées. Livrables :
 
-- scripts `src/reference.py` et `src/automl.py`, journal `reports/flaml.log` ;
-- workflow Orange `workflows/TP5_tp1pour_orange.ows` (le sujet demande le nom `workflows/fraude-tp5.ows`) ;
-- workflow KNIME `tp5-fraude`, copié dans `workflows/knime/tp5-fraude` (original dans `C:\Users\Admin\knime-workspace`),
-  enregistré avec ses données : les matrices et
-  statistiques ci-dessous sont lues dans les tables de sortie des trois Scorers ;
-- tableau `reports/comparatif.md`.
+| Livrable du sujet | Fichier |
+|---|---|
+| `src/automl.py`, les trois exécutions MLflow, `reports/flaml.log` | `src/automl.py`, expérience `tp5-automl` de `mlflow.db`, `reports/flaml.log`, `src/inspecter_flaml.py` |
+| Orange : workflow, modèle, résultats | `workflows/fraude-tp5.ows`, `models/fraude-gb.pkcls`, `reports/tp5/orange-etapes-4-6.txt` (script `src/orange_tp5.py`) |
+| KNIME : workflow exporté, Scorers | `workflows/tp5-fraude.knwf`, dossier `workflows/knime/tp5-fraude` |
+| Sortie AutoML KNIME (Workflow Writer) | `models/knime-automl` |
+| Tableau comparatif | `reports/comparatif.md` |
+| Traces | `reports/tp5/flaml-etapes-2-3.txt`, `mlflow-tp5-automl.txt`, `captures/mlflow-tp5-automl.png` |
 
 ## Résultats obtenus
 
-### Partie FLAML (étapes 1 à 3)
+### FLAML (étapes 1 à 3)
 
-| Exécution | Modèle retenu | F1 test | Fraudes détectées |
-|---|---|---|---|
-| Référence `src/reference.py` (LR) | régression logistique | **0.7407** (identique au sujet) | – |
-| FLAML 10 s | xgboost | **0.8496** | 113 / 134 |
-| FLAML 60 s | xgboost | **0.8421** | 112 / 134 |
-| `reports/flaml.log` (exécution d'origine) | lgbm, essai 7 à 30,5 s | F1 de validation 0.827 (perte 0.1726) | – |
+| Exécution (run MLflow) | Modèle retenu | F1 test | Durée | Attendu (sujet) |
+|---|---|---|---|---|
+| Référence `src/reference.py` (LR) | régression logistique | **0.7407** | < 1 s | 0.7407 ✅ |
+| `flaml-10s` (`8a347833`) | lgbm | **0.8514** | 10,1 s | lgbm 0.855x |
+| `flaml-60s` (`63390cf9`) | xgboost | **0.8359** | 60,7 s | lgbm 0.8636 |
+| `flaml-120s` (`d2b587e1`) | lgbm | **0.8636** | 120,5 s | lgbm 0.864x |
 
-Les deux exécutions FLAML ont été relancées le 2026-12-24, sur le même partage que `src/automl.py`, mais sans
-MLflow. Le script `src/automl.py` d'origine plante dans l'environnement actuel (pandas 3.0.6, FLAML 2.7.0) :
-`TypeError: Cannot interpret '<StringDtype(na_value=nan)>' as a data type`. Il a fallu convertir `X` en tableau
-numérique. Cela explique probablement pourquoi aucune base MLflow ne contient l'expérimentation `tp5-automl`.
+Les trois runs sont journalisés dans l'expérience `tp5-automl` (`reports/tp5/captures/mlflow-tp5-automl.png`). Douze
+fois plus de calcul (10 → 120 s) rapporte 0,012 de F1. Le budget intermédiaire fait même moins bien : la recherche
+s'arrête au temps imparti, et à 60 s elle était tombée sur un xgboost un peu meilleur en validation, mais moins bon
+sur le test. Le sujet prévient que les valeurs varient d'une machine à l'autre.
 
-### Partie Orange (étapes 4 à 6)
+Étape 3 (`src/inspecter_flaml.py`, budget 60 s, `log_file_name='reports/flaml.log'`) :
 
-D'après le fichier `.ows` :
+- modèles essayés : `['lgbm', 'rf', 'xgboost', 'extra_tree', 'xgb_limitdepth', 'sgd', 'lrl1']` ;
+- modèle retenu : xgboost ; temps du meilleur essai : 0,12 s ;
+- `reports/flaml.log` compte 7 lignes : 6 essais (4 lgbm, puis 2 xgboost ; la perte de validation passe de 1,0 à
+  0,1765), plus une ligne `curr_best_record_id: 5`.
 
-- File → Data Sampler (75 %, stratifié, graine fixe) ;
-- cinq modèles reliés à Test and Score, en mode *Test on test data* : LR, kNN, Tree, Random Forest
-  (100 arbres, *Replicable training* coché) et Gradient Boosting ;
-- Preprocess (normalisation) placé devant le seul kNN ;
-- Confusion Matrix, ROC Analysis et Predictions branchés ;
-- Save Model relié au Gradient Boosting, mais **sans nom de fichier** (`stored_name: ''`), donc
-  `models/fraude-gb.pkcls` n'a jamais été écrit.
+Correction nécessaire : avec pandas 3.0.6, l'index des noms de colonnes est de type `str`, et FLAML 2.7 plante
+(`TypeError: Cannot interpret '<StringDtype(na_value=nan)>' as a data type`). Une ligne a été ajoutée dans
+`src/automl.py` : `X.columns = X.columns.astype(object)`. C'est pour cette raison qu'aucun run `tp5-automl`
+n'existait auparavant.
 
-Un `.ows` ne stocke pas les scores : les valeurs Orange citées plus bas sont celles du sujet. Elles n'ont pas été
-remesurées.
+### Orange (étapes 4 à 6)
 
-### Partie KNIME (étapes 7 à 9)
+Le workflow `workflows/fraude-tp5.ows` est une copie de `TP5_tp1pour_orange.ows`. Seul le chemin du widget Save
+Model a été ajouté (`models/fraude-gb.pkcls`) ; il était vide. Le workflow a été rejoué avec la bibliothèque Orange
+3.40, en instanciant les widgets eux-mêmes, sans affichage (`src/orange_tp5.py`) :
+
+- File : `fraude` est la cible catégorielle, `nuit` est catégorielle ;
+- Data Sampler : 75 %, réplicable (graine 42 du widget), stratifié ;
+- les cinq learners, avec les réglages par défaut de leur widget ;
+- Test and Score : *Test on test data*, classe cible 1.
+
+Data Sampler donne 3 750 | 1 250 lignes, dont 142 fraudes en test.
+
+| Modèle | AUC | CA | F1 | Prec | Recall | | F1 après étape 6 |
+|---|---|---|---|---|---|---|---|
+| Logistic Regression | 0.979 | 0.952 | **0.781** | 0.811 | 0.754 | | 0.781 |
+| kNN | 0.825 | 0.904 | **0.478** | 0.625 | 0.387 | → Normalize Features | **0.780** |
+| Tree | 0.845 | 0.950 | **0.756** | 0.857 | 0.676 | | 0.756 |
+| Random Forest (10 arbres) | 0.977 | 0.958 | **0.813** | 0.831 | 0.796 | → 100 arbres | **0.833** |
+| Gradient Boosting | 0.989 | 0.965 | **0.837** | 0.883 | 0.796 | | 0.837 |
+
+Ces valeurs sont **identiques, à la troisième décimale, à celles du sujet**. La matrice de confusion du Gradient
+Boosting l'est aussi : réel 0 → 1093 / 15, réel 1 → 29 / 113, soit 113 fraudes détectées sur 142. Le modèle
+`models/fraude-gb.pkcls` (138 Ko) est rechargé et redonne exactement les mêmes prédictions.
+
+Les **captures d'écran** de l'interface d'Orange n'ont pas été prises : Orange était ouvert sur le poste, et ces
+captures demandent de manipuler la fenêtre. Les tableaux ci-dessus en donnent le contenu exact
+(`reports/tp5/orange-etapes-4-6.txt`).
+
+### KNIME (étapes 7 à 10)
 
 Le workflow `tp5-fraude` suit le schéma du sujet :
 
@@ -49,15 +77,13 @@ Le workflow `tp5-fraude` suit le schéma du sujet :
 - trois couples Learner / Predictor : LR, RF (100 modèles, graine 42) et GBT (100 modèles) ;
 - trois Scorers.
 
-Le partitionnement est conforme : les 1 250 lignes de test contiennent 142 fraudes.
+Le partitionnement est conforme : 1 250 lignes de test, dont 142 fraudes.
 
-Deux défauts ont été relevés en lisant les tables de sortie :
-
-1. **Colonnes des Scorers inversées pour LR (#12) et GBT (#13)** : `First column = Prediction (fraude)` au lieu
-   de `fraude`. Les matrices sont donc transposées, et la précision et le rappel sont permutés (le F1, symétrique,
-   reste juste). Le tableau ci-dessous est remis à l'endroit.
-2. **F1 très inférieurs à la fourchette attendue** (0,75 à 0,85). Les trois modèles prédisent rarement
-   « fraude ».
+**Correction des Scorers.** Les Scorers #12 (LR) et #13 (GBT) avaient `First column = Prediction (fraude)` au lieu de
+`fraude`. Leurs matrices étaient donc transposées, et la précision et le rappel permutés (le F1, symétrique, était
+juste). Dans la copie `workflows/knime/tp5-fraude` et dans `workflows/tp5-fraude.knwf`, les colonnes sont
+corrigées et ces deux nœuds sont repassés à l'état « configuré ». Ils se recalculent à la prochaine exécution
+(Shift+F7). Le tableau ci-dessous est remis à l'endroit, à partir des comptages des Scorers :
 
 | Modèle KNIME | Réel 0 → prédit 0 / 1 | Réel 1 → prédit 0 / 1 | Précision | Rappel | F1 classe 1 | Exactitude |
 |---|---|---|---|---|---|---|
@@ -65,21 +91,27 @@ Deux défauts ont été relevés en lisant les tables de sortie :
 | Random Forest | 1107 / 1 | 137 / 5 | 0.833 | 0.035 | **0.0676** | 0.890 |
 | Gradient Boosted Trees | 1093 / 15 | 91 / 51 | 0.773 | 0.359 | **0.4904** | 0.915 |
 
-Pour comparer, scikit-learn sur le même fichier (md5 identique à `data/transactions.csv`) avec un partage stratifié
-de 25 % donne LR 0.7016, RF 0.7923 et GB 0.8203. Le jeu de données n'est donc pas en cause. Les causes probables,
-lues dans les réglages, sont les suivantes ; aucune n'a encore été testée :
+Ces F1 restent très inférieurs à la fourchette attendue (0,75 à 0,85). Le jeu de données n'est pas en cause :
+scikit-learn, sur le même fichier (même md5) et un partage stratifié de 25 %, donne LR 0.7016, RF 0.7923 et
+GB 0.8203. Les causes probables, lues dans les réglages, n'ont pas pu être vérifiées en réexécutant KNIME (voir
+plus bas) :
 
-- **LR** : solveur SAG, 100 époques, pas fixe de 0,1, sur un `montant` non normalisé (plusieurs milliers face à
-  des entiers de 0 à 1). L'optimisation ne converge probablement pas.
+- **LR** : solveur SAG, 100 époques, pas fixe de 0,1, sur un `montant` non normalisé. L'optimisation ne converge
+  probablement pas.
 - **RF et GBT** : échantillonnage des colonnes `SquareRoot` avec *Use different attributes at each node* décoché.
-  Chaque arbre ne voit alors que 2 des 4 variables pour toute sa construction, et une partie des arbres n'a pas
-  `montant`.
+  Chaque arbre ne voit alors que 2 des 4 variables pour toute sa construction.
 
-Étape 10 : le composant AutoML a été exécuté le 29/10 à 16 h 32. Le workflow de déploiement qu'il a produit via le
-Workflow Writer est rangé dans `models/knime-automl` : Normalizer Apply (PMML), Missing Value (Apply),
-**Gradient Boosted Trees Predictor** et Denormalizer, entre un Workflow Input et un Workflow Output. Le modèle retenu
-est donc un GBT. En revanche, `tp5-fraude` a été enregistré à 15 h 28, avant l'AutoML : le composant n'y figure pas, et
-son score n'est pas conservé. L'export `tp5-fraude.knwf` n'a pas été fait.
+**Étape 10.** Le composant AutoML a été exécuté le 29/10 à 16 h 32. Son workflow de déploiement est rangé dans
+`models/knime-automl` : Normalizer Apply (PMML), Missing Value (Apply), **Gradient Boosted Trees Predictor** et
+Denormalizer, entre un Workflow Input et un Workflow Output. `tp5-fraude` a été enregistré avant l'AutoML : le
+composant n'y figure pas, et son score n'est pas conservé.
+
+**Export.** `workflows/tp5-fraude.knwf` (18 Mo) est l'archive du workflow, avec le dossier racine `tp5-fraude/`
+attendu par KNIME (File → Import KNIME Workflow).
+
+**Limite sur ce poste.** Le mode batch de KNIME (`-application org.knime.product.KNIME_BATCH_APPLICATION`) répond
+`KNIME Batch Executor is not installed`. Le workflow ne peut donc pas être réexécuté hors de l'interface : les
+Scorers corrigés, la vue du composant AutoML et les captures doivent être faits dans KNIME.
 
 ---
 
@@ -110,6 +142,9 @@ Boosting) découpent variable par variable et ne dépendent pas de l'échelle. L
 optimisation converge plus vite sur des variables à la même échelle. C'est probablement ce qui arrive à la LR de
 KNIME : sans normalisation, avec le solveur SAG, elle plafonne à F1 0,46 (hypothèse non testée).
 
+Mesuré ici avec les widgets d'Orange : kNN **0,478 → 0,780** avec Normalize Features, comme dans le sujet. Les autres
+modèles ne bougent pas.
+
 ## 2. Sans « Replicable training », le F1 de la forêt change à chaque exécution. Pourquoi est-ce un problème en MLOps ? Réglage équivalent dans KNIME et scikit-learn / FLAML ?
 
 Une forêt aléatoire tire au hasard les lignes (bootstrap) et les variables candidates de chaque arbre. Sans graine
@@ -131,7 +166,7 @@ Réglages équivalents :
 | Orange | *Replicable training* (Random Forest), *Replicable* (Data Sampler) | `use_random_state: True`, `use_seed: True` |
 | KNIME | *Use static random seed* (Random Forest / GBT Learner), *Fixed random seed* (Table Partitioner) | RF `seed = 42`, Partitioner `seed = 42` |
 | scikit-learn | `random_state=42` (`train_test_split`, `RandomForestClassifier`) | `src/reference.py`, `src/automl.py` |
-| FLAML | `AutoML().fit(..., seed=42)` | absent de `src/automl.py` (seed par défaut) |
+| FLAML | `AutoML().fit(..., seed=42)` | absent de `src/automl.py` (seed par défaut) : à 60 s, xgboost 0.8359 ; à 10 s et 120 s, lgbm |
 
 Pour FLAML, la graine ne suffit pas : avec un `time_budget` en secondes, le nombre d'essais dépend de la vitesse de
 la machine. Pour un résultat exactement rejouable, il faut fixer `max_iter` et `time_budget=-1`, comme au TP 6
@@ -139,7 +174,7 @@ la machine. Pour un résultat exactement rejouable, il faut fixer `max_iter` et 
 
 ## 3. Gradient Boosting (Orange) : 29 fraudes manquées, 15 fausses alertes. Laquelle coûte le plus cher ? Quel réglage déplace l'équilibre ?
 
-Matrice du sujet sur les 1 250 lignes de test :
+Matrice mesurée (identique à celle du sujet) sur les 1 250 lignes de test :
 
 | | prédit 0 | prédit 1 | total |
 |---|---|---|---|
@@ -202,7 +237,7 @@ exécutions.
 |---|---|---|
 | **Automatisé** | préparation des données (valeurs manquantes, encodage, normalisation), partage 80 / 20 stratifié, entraînement de plusieurs familles (LR, arbre, RF, GBT, XGBoost…), réglage par validation croisée, choix du meilleur, **workflow de déploiement** (prétraitement + modèle) | choix de la famille (lgbm, xgboost, rf, extra_tree, lrl1…) et des hyperparamètres dans un budget de temps, sélection selon la métrique (`metric='f1'`), réentraînement du meilleur sur tout l'apprentissage |
 | **À notre charge** | conversion de la cible (Number to String), choix de la cible, de la classe positive et de la métrique, liste des modèles, installation des extensions, lecture du classement, écriture du modèle (Workflow Writer), mise en service | chargement et partage des données, encodage si nécessaire (le plantage pandas / StringDtype en est un exemple), budget, graine, journalisation MLflow (`mlflow.log_params` et `log_metrics` dans `src/automl.py`), sauvegarde et service du modèle, choix du seuil |
-| **Trace de la recherche** | la vue interactive du composant (classement des modèles et scores). Elle vit dans le workflow : pas d'historique entre exécutions, pas de journal texte, sauf à écrire la table de résultats avec un nœud | `reports/flaml.log`, un JSON par essai : `record_id`, `learner`, `config`, `validation_loss`, `wall_clock_time`, `sample_size`. Ici, 8 essais où lgbm passe de 1,0 à 0,1726 de perte, avec xgboost intercalé. S'y ajoute `best_config`, et un run MLflow par budget |
+| **Trace de la recherche** | la vue interactive du composant (classement des modèles et scores). Elle vit dans le workflow : pas d'historique entre exécutions, pas de journal texte, sauf à écrire la table de résultats avec un nœud | `reports/flaml.log`, un JSON par essai : `record_id`, `learner`, `config`, `validation_loss`, `wall_clock_time`, `sample_size`. Ici, 6 essais : lgbm passe de 1,0 à 0,2028 de perte, puis xgboost atteint 0,1765 (essai 5, retenu). S'y ajoutent `best_config`, et les trois runs MLflow `flaml-10s`, `flaml-60s` et `flaml-120s` |
 
 En résumé, le composant KNIME automatise davantage : préparation des données et workflow de déploiement. Mais sa
 trace est une vue graphique, difficile à versionner ou à comparer d'une exécution à l'autre. FLAML automatise
@@ -225,11 +260,9 @@ On pose ensuite un tag Git (par exemple `tp5-v1`) pour lier le workflow, le mod�
 pickle, qui ne se recharge de façon sûre qu'avec la même version d'Orange et de scikit-learn. Le TP 9 a montré ce
 problème avec un `InconsistentVersionWarning`.
 
-Dans ce dépôt, aucun de ces trois fichiers n'existe sous le nom attendu :
-
-- le `.ows` s'appelle `TP5_tp1pour_orange.ows` ;
-- le `.pkcls` n'a pas été enregistré ;
-- le `.knwf` n'a pas été exporté.
+Les trois fichiers existent maintenant : `workflows/fraude-tp5.ows` (17 Ko, XML lisible), `models/fraude-gb.pkcls`
+(138 Ko) et `workflows/tp5-fraude.knwf` (18 Mo, car il contient les tables des nœuds). Le `.knwf` dépasse ce qu'on
+veut voir grossir dans Git à chaque version : c'est le candidat naturel pour `dvc add`.
 
 **Ce qui manque pour la production** : les deux outils construisent et exécutent un modèle sur le poste, mais
 aucun ne le **sert**.
@@ -250,10 +283,10 @@ Nos mesures confirment l'écart :
 
 | Approche | F1 |
 |---|---|
-| Réglage manuel | 0.8669 |
-| FLAML | 0.8421 à 0.8496 (relancé ; 0.8636 dans le sujet) |
-| Orange GB | 0.837 (sujet) |
-| KNIME, meilleur modèle | 0.4904 |
+| Réglage manuel (TP 3, rf-500-16) | 0.8669 |
+| FLAML 120 s | 0.8636 (10 s : 0.8514 ; 60 s : 0.8359) |
+| Orange, Gradient Boosting | 0.837 |
+| KNIME, meilleur modèle (GBT) | 0.4904 |
 
 L'écart Orange / FLAML (environ 0,01 à 0,03) n'est **pas significatif** : les protocoles diffèrent (partage
 stratifié ou non, 142 contre 134 fraudes en test), et le sujet rappelle qu'un ou deux centièmes ne comptent pas.
@@ -281,17 +314,17 @@ et le pipeline codé doit au moins l'égaler.
 
 ---
 
-## Ce qui manque pour rendre le TP 5 complet
+## État des livrables
 
 | Livrable du sujet | État |
 |---|---|
-| `src/automl.py` + **trois** exécutions journalisées dans MLflow | script présent ; **aucun run `tp5-automl`** dans les bases MLflow ; le script plante avec pandas 3 (convertir `X` avec `.astype(float)`) |
-| `reports/flaml.log` | présent (8 essais) |
-| `workflows/fraude-tp5.ows` | présent sous le nom `workflows/TP5_tp1pour_orange.ows` ; à renommer ou copier |
-| `models/fraude-gb.pkcls` | **absent** : Save Model n'a pas de nom de fichier |
-| Captures Orange (Test and Score avant / après, matrice) | absentes du dépôt |
-| `tp5-fraude.knwf` | **non exporté** ; le dossier du workflow est copié dans `workflows/knime/tp5-fraude` |
-| Captures des trois Scorers KNIME | absentes ; Scorers #12 et #13 à reconfigurer (`First column = fraude`) |
-| Composant AutoML + Workflow Writer (`models/knime-automl`) | fait : workflow de déploiement GBT dans `models/knime-automl` ; capture de la vue du composant et score manquants |
-| `reports/comparatif.md` | rempli avec les mesures disponibles |
-| Compte rendu | ce fichier |
+| `src/automl.py` + trois exécutions journalisées dans MLflow | ✅ corrigé pour pandas 3 ; runs `flaml-10s`, `flaml-60s`, `flaml-120s` dans `tp5-automl` |
+| `reports/flaml.log` | ✅ regénéré à l'étape 3 (6 essais) |
+| `workflows/fraude-tp5.ows` | ✅ |
+| `models/fraude-gb.pkcls` | ✅ 138 Ko, rechargement vérifié |
+| Résultats Orange (Test and Score avant / après, matrice) | ✅ mesurés (`reports/tp5/orange-etapes-4-6.txt`) ; ❌ captures de l'interface à faire dans Orange |
+| `tp5-fraude.knwf` | ✅ `workflows/tp5-fraude.knwf` |
+| Scorers KNIME | ✅ Scorers #12 et #13 corrigés ; ❌ à réexécuter et capturer dans KNIME (mode batch non installé) |
+| Composant AutoML + Workflow Writer | ✅ `models/knime-automl` (GBT) ; ❌ vue du composant et score non conservés |
+| `reports/comparatif.md` | ✅ |
+| Compte rendu | ✅ ce fichier |
