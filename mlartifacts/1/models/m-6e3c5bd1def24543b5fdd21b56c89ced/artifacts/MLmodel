@@ -1,0 +1,35 @@
+artifact_path: mlflow-artifacts:/1/models/m-6e3c5bd1def24543b5fdd21b56c89ced/artifacts
+flavors:
+  h2o:
+    code: null
+    data: model.h2o
+    h2o_version: 3.46.0.12
+  python_function:
+    data: model.h2o
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.h2o
+    python_version: 3.12.10
+is_signature_from_type_hint: false
+mlflow_version: 3.17.0
+model_id: m-6e3c5bd1def24543b5fdd21b56c89ced
+model_size_bytes: 5410956
+model_uuid: m-6e3c5bd1def24543b5fdd21b56c89ced
+prompts: null
+run_id: 28c891dbabe548b7b5b7171c0a65896f
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "montant", "required": true}, {"type": "long",
+    "name": "anciennete", "required": true}, {"type": "long", "name": "freq_24h",
+    "required": true}, {"type": "long", "name": "nuit", "required": true}]'
+  outputs: '[{"type": "long", "name": "predict", "required": true}, {"type": "double",
+    "name": "p0", "required": true}, {"type": "double", "name": "p1", "required":
+    true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-10-29 15:46:59.176685'

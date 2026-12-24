@@ -1,0 +1,36 @@
+artifact_path: file:C:/Users/Admin/Desktop/S9/MLOPS/tp-mlopS/tp-mlops/mlartifacts/1/models/m-971f277e80ea40258a0a541b4a5b998e/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.10
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.17.0
+model_id: m-971f277e80ea40258a0a541b4a5b998e
+model_size_bytes: 334479
+model_uuid: m-971f277e80ea40258a0a541b4a5b998e
+prompts: null
+run_id: e91ab2c2c2414b8f885e9742527eda5d
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "montant", "required": true}, {"type": "double",
+    "name": "anciennete", "required": true}, {"type": "double", "name": "freq_24h",
+    "required": true}, {"type": "double", "name": "nuit", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-10-08 16:00:42.716770'

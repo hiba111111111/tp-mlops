@@ -1,0 +1,8 @@
+mlflow==3.17.0
+h2o==3.46.0.12
+matplotlib==3.11.2
+numpy==2.4.6
+pandas==3.0.6
+scipy==1.15.3
+wcwidth==0.9.2
+zipp==4.1.1
