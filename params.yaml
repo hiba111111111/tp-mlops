@@ -5,7 +5,7 @@ entrainement:
   n_estimators: 100      # nombre d'arbres
   max_depth: 6          # profondeur maximale
 validation:
-  seuil_f1: 0.82         # sous ce seuil, le modele est refuse
+  seuil_f1: 0.82         # sous ce seuil, le modele est refuse    UUID: 08b22e21-f487-46b1-a5d6-a8230098d53b
 defi:
   taille_max_mo: 2.0
   latence_max_ms: 7.9

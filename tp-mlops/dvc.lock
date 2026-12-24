@@ -1,0 +1,36 @@
+schema: '2.0'
+stages:
+  data:
+    cmd: python donnees.py
+    deps:
+    - path: donnees.py
+      hash: md5
+      md5: 8ca7b35885643a0f7db084bd109806c8
+      size: 608
+    outs:
+    - path: data/transactions.csv
+      hash: md5
+      md5: cf9f6f86c141e7df32c61715c493483f
+      size: 85902
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/transactions.csv
+      hash: md5
+      md5: cf9f6f86c141e7df32c61715c493483f
+      size: 85902
+    - path: src/train.py
+      hash: md5
+      md5: 5fb8282f9207b898636b4c6f533fb667
+      size: 3555
+    params:
+      params.yaml:
+        data:
+          path: data/transactions.csv
+          test_size: 0.2
+          seed: 42
+        train:
+          model: rf
+          n_estimators: 300
+          max_depth: 12
+          C: 1.0

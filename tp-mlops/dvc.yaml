@@ -1,0 +1,15 @@
+stages:
+  data:
+    cmd: python donnees.py
+    deps:
+      - donnees.py
+    outs:
+      - data/transactions.csv
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/transactions.csv
+    params:
+      - data
+      - train

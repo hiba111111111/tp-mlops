@@ -1,8 +1,8 @@
-| Critere | Manuel (TP 3) | H2O AutoML | FLAML |
-|-------------------------|-------------------|--------------------------------|-------------------|
-| F1 sur le jeu test | 0.8669[cite: 7] | 0.8464[cite: 7] | 0.8359[cite: 5, 7] |
-| Modele retenu | foret 300[cite: 7] | Stacked Ensemble[cite: 7] | LightGBM[cite: 7] |
-| Latence mediane | 12 ms | 351.8 ms | 14.6 ms |
-| Taille du modele | 7.8 Mo[cite: 7] | ~4.7 Mo[cite: 7] | 44 Ko[cite: 7] |
-| Dependances en prod | Python[cite: 7] | Python + Java <br>+ serveur H2O[cite: 7] | Python[cite: 7] |
-| Explicabilite | Moyenne (arbres) | Faible (ensemble complexe) | Bonne (LightGBM simple) |
+| Critere                 | Manuel (TP 1 / TP 3)          | H2O AutoML                              | FLAML                  |
+|-------------------------|-------------------------------|-----------------------------------------|------------------------|
+| F1 sur le jeu test      | 0.8669                        | 0.8613 (run MLflow h2o-automl-10-modeles) | 0.8359 (run flaml-25-essais) |
+| Modele retenu           | foret aleatoire 500 arbres, profondeur 16 | StackedEnsemble_AllModels_1_AutoML_1_20261029_164635 | LightGBM (lgbm)        |
+| Latence mediane         | 12 ms                         | 351.8 ms                                | 14.6 ms                |
+| Taille du modele        | 13.98 Mo (8.12 Mo pour 300 arbres, F1 0.8636) | 5.41 Mo (dossier MLflow, model.h2o)     | 44 Ko (model_flaml.pkl) |
+| Dependances en prod     | Python                        | Python + Java 17 + serveur H2O 3.46.0.12 | Python                 |
+| Explicabilite           | Moyenne (500 arbres, importances) | Faible (ensemble de 10 modeles + meta-modele) | Bonne (LightGBM, peu d'arbres) |

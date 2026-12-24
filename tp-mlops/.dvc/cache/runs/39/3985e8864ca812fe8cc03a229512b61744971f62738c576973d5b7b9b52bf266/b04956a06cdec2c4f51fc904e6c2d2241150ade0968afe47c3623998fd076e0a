@@ -1,0 +1,11 @@
+cmd: python donnees.py
+deps:
+- path: donnees.py
+  hash: md5
+  md5: 8ca7b35885643a0f7db084bd109806c8
+  size: 608
+outs:
+- path: data/transactions.csv
+  hash: md5
+  md5: cf9f6f86c141e7df32c61715c493483f
+  size: 85902

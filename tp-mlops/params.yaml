@@ -1,0 +1,11 @@
+data:
+  path: data/transactions.csv
+  test_size: 0.2
+  seed: 42
+train:
+  model: rf
+  n_estimators: 300
+  max_depth: 12
+  C: 1.0
+validation:
+  seuil_f1: 0.80

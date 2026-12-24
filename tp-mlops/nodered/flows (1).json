@@ -1,0 +1,336 @@
+[
+    {
+        "id": "0cb5cb626c81d961",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "tab_surveiller",
+        "type": "tab",
+        "label": "Surveiller le modèle",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "da4e0e739bb52023",
+        "type": "inject",
+        "z": "0cb5cb626c81d961",
+        "name": "Lancer le réentraînement",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{}",
+        "payloadType": "json",
+        "x": 250,
+        "y": 200,
+        "wires": [
+            [
+                "b6d25edf6fc11a23"
+            ]
+        ]
+    },
+    {
+        "id": "b6d25edf6fc11a23",
+        "type": "http request",
+        "z": "0cb5cb626c81d961",
+        "name": " Prefect : créer une exécution",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:4200/api/deployments/08db83ab-3421-4e7e-b806-a0317fee0fef/create_flow_run",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 560,
+        "y": 200,
+        "wires": [
+            [
+                "866b28d941908a87"
+            ]
+        ]
+    },
+    {
+        "id": "866b28d941908a87",
+        "type": "change",
+        "z": "0cb5cb626c81d961",
+        "name": "Résumé",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "'Exécution ' & payload.name & ' créée, état : ' & payload.state.name",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 820,
+        "y": 160,
+        "wires": [
+            [
+                "840f7dfc3d288227"
+            ]
+        ]
+    },
+    {
+        "id": "840f7dfc3d288227",
+        "type": "debug",
+        "z": "0cb5cb626c81d961",
+        "name": " Réponse de Prefect",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "s_inject",
+        "type": "inject",
+        "z": "tab_surveiller",
+        "name": "Toutes les 10 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"dataframe_records\":[{\"montant\":8500.0,\"anciennete\":3,\"freq_24h\":9,\"nuit\":1}]}",
+        "payloadType": "json",
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "s_http"
+            ]
+        ]
+    },
+    {
+        "id": "s_http",
+        "type": "http request",
+        "z": "tab_surveiller",
+        "name": "Modèle : /invocations",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8101/invocations",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 340,
+        "y": 80,
+        "wires": [
+            [
+                "s_switch"
+            ]
+        ]
+    },
+    {
+        "id": "s_switch",
+        "type": "switch",
+        "z": "tab_surveiller",
+        "name": "Fraude prédite ?",
+        "property": "payload.predictions[0]",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "0",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 550,
+        "y": 80,
+        "wires": [
+            [
+                "s_msg"
+            ],
+            [
+                "s_normal"
+            ]
+        ]
+    },
+    {
+        "id": "s_msg",
+        "type": "change",
+        "z": "tab_surveiller",
+        "name": "Message d'alerte",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "'Transaction suspecte : 8500 MAD la nuit'",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 760,
+        "y": 60,
+        "wires": [
+            [
+                "s_fraude"
+            ]
+        ]
+    },
+    {
+        "id": "s_fraude",
+        "type": "debug",
+        "z": "tab_surveiller",
+        "name": "Alerte fraude",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 960,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "s_normal",
+        "type": "debug",
+        "z": "tab_surveiller",
+        "name": "Transaction normale",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 780,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "s_catch",
+        "type": "catch",
+        "z": "tab_surveiller",
+        "name": "Erreur d'appel",
+        "scope": [
+            "s_http"
+        ],
+        "uncaught": false,
+        "x": 130,
+        "y": 220,
+        "wires": [
+            [
+                "s_horo"
+            ]
+        ]
+    },
+    {
+        "id": "s_horo",
+        "type": "change",
+        "z": "tab_surveiller",
+        "name": "Horodater l'incident",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$now() & ' ALERTE service du modele indisponible : ' & error.message",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 350,
+        "y": 220,
+        "wires": [
+            [
+                "s_service",
+                "s_file"
+            ]
+        ]
+    },
+    {
+        "id": "s_service",
+        "type": "debug",
+        "z": "tab_surveiller",
+        "name": "Alerte service",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 580,
+        "y": 190,
+        "wires": []
+    },
+    {
+        "id": "s_file",
+        "type": "file",
+        "z": "tab_surveiller",
+        "name": "reports/alertes.log",
+        "filename": "C:\\Users\\Admin\\Desktop\\S9\\MLOPS\\tp-mlopS\\tp-mlops\\reports\\alertes.log",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 590,
+        "y": 250,
+        "wires": [
+            []
+        ]
+    }
+]
