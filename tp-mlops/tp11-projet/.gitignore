@@ -1,0 +1,10 @@
+api/.env
+db.sqlite3
+node_modules/
+.expo/
+dist/
+.dart_tool/
+build/
+__pycache__/
+# parcours Flutter non retenu (essai abandonne) : le parcours choisi est React Native (app_mobile/)
+app_fraude/
