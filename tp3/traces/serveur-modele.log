@@ -1,0 +1,16 @@
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 14.97it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 25.07it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 24.84it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 24.84it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 24.84it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 24.84it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 24.84it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 29.12it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 29.12it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 26.69it/s]
+INFO:     Started server process [36264]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+modele servi : C:\Users\Admin\AppData\Local\Temp\tmpbbjgw78q
+INFO:     127.0.0.1:60936 - "GET /ping HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60937 - "POST /invocations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60938 - "GET /ping HTTP/1.1" 200 OK
+2026/12/24 20:15:35 WARNING mlflow.pyfunc.scoring_server: If using `instances` as input key, we internally convert the data type from `records` (List[Dict]) type to `list` (Dict[str, List]) type if the data is a pandas dataframe representation. This might cause schema changes. Please use `inputs` to avoid this conversion.
+
+INFO:     127.0.0.1:60939 - "POST /invocations HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:60940 - "POST /invocations HTTP/1.1" 200 OK
+2026/12/24 20:15:35 WARNING mlflow.pyfunc.scoring_server: If using `instances` as input key, we internally convert the data type from `records` (List[Dict]) type to `list` (Dict[str, List]) type if the data is a pandas dataframe representation. This might cause schema changes. Please use `inputs` to avoid this conversion.
+
+INFO:     127.0.0.1:60941 - "POST /invocations HTTP/1.1" 400 Bad Request

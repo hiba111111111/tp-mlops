@@ -1,4 +1,4 @@
-﻿
+
 import sys
 import json
 import subprocess
@@ -64,9 +64,9 @@ with mlflow.start_run(
     )
 
     mlflow.set_tags({
-        "auteur": "votre-nom",
+        "auteur": "hiba111111111",
         "commit": commit,
-        "jeu_de_donnees": "transactions v1",
+        "jeu_de_donnees": "transactions v1 (md5 cf9f6f86)",
     })
 
     ConfusionMatrixDisplay.from_predictions(yte, pred)
@@ -92,7 +92,7 @@ with mlflow.start_run(
         m,
         name="model",
         input_example=Xte[:3],
-            serialization_format="cloudpickle",
+        serialization_format="cloudpickle",  # MLflow 3.17 : skops refuse les arbres sklearn
 
     )
 

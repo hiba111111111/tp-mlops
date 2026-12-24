@@ -1,0 +1,12 @@
+> python src/train_complet.py 200 8
+F1 = 0.8549
+🏃 View run rf-200-8 at: http://127.0.0.1:5000/#/experiments/1/runs/8f2524096eb943cf87f5972a68701a89
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+> python src/train_complet.py 300 12
+F1 = 0.8636
+🏃 View run rf-300-12 at: http://127.0.0.1:5000/#/experiments/1/runs/fad0eb60316a4ddebc389372f5b5347b
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+> python src/train_complet.py 500 16
+F1 = 0.8669
+🏃 View run rf-500-16 at: http://127.0.0.1:5000/#/experiments/1/runs/e882387b648d47f484e36b793ed0d567
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1

@@ -1,0 +1,6 @@
+> premier essai avec montant=8500 (entier) :
+MlflowException: Incompatible input types for column montant. Can not safely convert int64 to float64.
+
+> avec montant=8500.0 :
+production = version 2 | servi : [1]
+production = version 1 | servi : [1]

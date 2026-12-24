@@ -1,0 +1,9 @@
+> POST /invocations, requete valide
+{"dataframe_records": [{"montant": 8500.0, "anciennete": 3, "freq_24h": 9, "nuit": 1}]}
+{"predictions": [1]}
+HTTP 200
+
+> POST /invocations, requete invalide (colonne nuit absente)
+{"dataframe_records": [{"montant": 8500.0, "anciennete": 3, "freq_24h": 9}]}
+{"error_code": "INVALID_PARAMETER_VALUE", "message": "Failed to predict data '   montant  anciennete  freq_24h\n0   8500.0           3         9'. \nError: Failed to enforce schema of data '   montant  anciennete  freq_24h\n0   8500.0           3         9' with schema '['montant': double (required), 'anciennete': long (required), 'freq_24h': long (required), 'nuit': long (required)]'. Error: Model is missing inputs ['nuit'].", "sqlstate": "KAM01", "error_class": "SCHEMA_ENFORCEMENT_FAILED"}
+HTTP 400

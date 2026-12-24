@@ -1,0 +1,15 @@
+Successfully registered model 'fraude'.
+2026/12/24 20:11:35 WARNING mlflow.tracking._model_registry.fluent: Run with id e882387b648d47f484e36b793ed0d567 has no artifacts at artifact path 'model', registering model based on models:/m-ff5314f828b5410ea363621d91edb3af instead
+2026/12/24 20:11:35 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: fraude, version 1
+Created version '1' of model 'fraude'.
+Registered model 'fraude' already exists. Creating a new version of this model...
+2026/12/24 20:11:36 WARNING mlflow.tracking._model_registry.fluent: Run with id fad0eb60316a4ddebc389372f5b5347b has no artifacts at artifact path 'model', registering model based on models:/m-056cedcd7fc34351b7da5851ff8462bc instead
+2026/12/24 20:11:36 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: fraude, version 2
+Created version '2' of model 'fraude'.
+Registered model 'fraude' already exists. Creating a new version of this model...
+2026/12/24 20:11:36 WARNING mlflow.tracking._model_registry.fluent: Run with id 8f2524096eb943cf87f5972a68701a89 has no artifacts at artifact path 'model', registering model based on models:/m-9224b3f055254eb9bd153111016dbc78 instead
+2026/12/24 20:11:36 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: fraude, version 3
+Created version '3' of model 'fraude'.
+version 1 - F1 0.8669
+version 2 - F1 0.8636
+version 3 - F1 0.8549
