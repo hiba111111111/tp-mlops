@@ -1,0 +1,21 @@
+> dvc status
+data\transactions.csv.dvc:
+	changed outs:
+		modified:           data\transactions.csv
+To track the changes with git, run:
+	git add 'data\transactions.csv.dvc'
+> cat data/transactions.csv.dvc
+outs:
+- md5: 21e203794a21e494f757ce4d886c6265
+  size: 86374
+  hash: md5
+  path: transactions.csv
+> dvc push
+1 file pushed
+> git log --oneline --decorate
+d46f9cc (HEAD -> main, tag: v2) data: jeu de donnees v2
+165f74f (tag: v1) data: jeu de donnees v1
+24f3bac chore: initialisation DVC
+11b49d2 TP2 : scripts du pipeline et parametres
+> objets dans C:\dvcstore
+6

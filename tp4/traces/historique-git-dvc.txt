@@ -1,0 +1,37 @@
+> git log --oneline --decorate --all
+2645823 (HEAD -> main, tag: v3) metrics.json conserve tel quel (empreinte DVC)
+48ba353 fins de ligne LF (.gitattributes) pour des empreintes DVC identiques sur tous les postes
+9716953 pipeline DVC complet
+2bb77c5 dvc: commit experiment 38d4589761ea23880940262337c5f59e9ab4faf6518233355c189c205380f922
+6c4d462 dvc: commit experiment 4153f8bfd79c40a81d1093091c20614387947644ce6c23e80676efc7aa1d39f0
+e5f9e4d dvc: commit experiment 4c04f3b61274eaa76bcb9246c01004b8d55e960724d91558fec8ec5530df241d
+596a51e params: max_depth 6
+4639f6c pipeline DVC : preparer, entrainer, evaluer (max_depth 12)
+d46f9cc (tag: v2) data: jeu de donnees v2
+165f74f (tag: v1) data: jeu de donnees v1
+24f3bac chore: initialisation DVC
+11b49d2 TP2 : scripts du pipeline et parametres
+
+> git show-ref --tags
+165f74f21cd2c32fa378f84c4ab85ab3789bea95 refs/tags/v1
+d46f9cc0ef6b6505727930ae26a2b3b0f2c8222b refs/tags/v2
+26458235717d12271bb3b9ff558ea3d8b5df8856 refs/tags/v3
+
+> dvc exp list --all-commits   (experiences rattachees au commit 596a51e « max_depth 6 »)
+596a51e:
+	e5f9e4d [ready-goos]
+	2bb77c5 [seely-mash]
+	6c4d462 [sassy-limb]
+
+> cat data/transactions.csv.dvc (v3 = donnees v2)
+outs:
+- md5: 21e203794a21e494f757ce4d886c6265
+  size: 86374
+  hash: md5
+  path: transactions.csv
+> git show v1:data/transactions.csv.dvc
+outs:
+- md5: cf9f6f86c141e7df32c61715c493483f
+  size: 85902
+  hash: md5
+  path: transactions.csv

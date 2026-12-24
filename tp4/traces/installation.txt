@@ -1,0 +1,12 @@
+> dvc init
+Initialized DVC repository.
+
+You can now commit the changes to git.
+
+What's next?
+------------
+- Check out the documentation: <https://dvc.org/doc>
+- Get help and share ideas: <https://dvc.org/chat>
+- Star us on GitHub: <https://github.com/treeverse/dvc>
+> dvc remote add -d local C:\dvcstore
+Setting 'local' as a default remote.

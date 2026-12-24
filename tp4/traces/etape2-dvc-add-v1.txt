@@ -1,0 +1,18 @@
+> dvc add data/transactions.csv
+        To stop tracking from Git:
+            git rm -r --cached 'data\transactions.csv'
+            git commit -m "stop tracking data\transactions.csv" 
+> le CSV etait suivi par Git depuis le TP2 : on le retire de l'index Git
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+> cat data/transactions.csv.dvc
+outs:
+- md5: cf9f6f86c141e7df32c61715c493483f
+  size: 85902
+  hash: md5
+  path: transactions.csv
+> taille du pointeur : 102 octets
+> dvc push
+Everything is up to date.

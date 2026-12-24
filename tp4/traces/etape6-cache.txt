@@ -1,0 +1,24 @@
+> dvc repro   (rien n'a change)
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+
+> max_depth: 12 -> 6 dans params.yaml
+  max_depth: 6           # profondeur maximale
+> dvc repro
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8306, 'precision': 0.9035, 'recall': 0.7687}
+Updating lock file 'dvc.lock'
+To enable auto staging, run:
+> dvc metrics show
+Path                  f1      precision    recall
+reports\metrics.json  0.8306  0.9035       0.7687

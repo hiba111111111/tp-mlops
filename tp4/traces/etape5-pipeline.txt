@@ -1,0 +1,39 @@
+> dvc repro   (premiere execution)
+'data\transactions.csv.dvc' didn't change, skipping
+Running stage 'preparer':
+> python src/preparer.py
+preparation : 3750 lignes train / 1250 lignes test
+Generating lock file 'dvc.lock'
+Updating lock file 'dvc.lock'
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.8626, 'precision': 0.8828, 'recall': 0.8433}
+Updating lock file 'dvc.lock'
+To enable auto staging, run:
+Use `dvc push` to send your updates to remote storage.
+> dvc dag
+    +---------------------------+  
+    | data\transactions.csv.dvc |  
+    +---------------------------+  
+                  *                
+                  *                
+                  *                
+            +----------+           
+            | preparer |           
+            +----------+           
+           ***         ***         
+          *               *        
+        **                 ***     
++-----------+                 *    
+| entrainer |              ***     
++-----------+             *        
+           ***         ***         
+              *       *            
+               **   **             
+             +---------+           
+             | evaluer |           
+             +---------+           

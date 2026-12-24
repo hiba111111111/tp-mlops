@@ -1,0 +1,9 @@
+> taille .git avant le test : 0.1 Mo
+2000000 lignes
+> taille data/gros.csv : 32.8 Mo
+> taille .git apres commit : 13.2 Mo
+> apres git reset --hard HEAD~1 et suppression : 13.2 Mo
+> fichier encore present dans les objets Git (reflog) :
+24f3bac HEAD@{0}: reset: moving to HEAD~1
+ba26885 HEAD@{1}: commit: test: gros fichier
+24f3bac HEAD@{2}: commit: chore: initialisation DVC

@@ -1,0 +1,38 @@
+> dvc exp run -S entrainement.max_depth=8
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+Running stage 'evaluer':
+evaluation : {'f1': 0.856, 'precision': 0.8943, 'recall': 0.8209}
+Ran experiment(s): ready-goos
+> dvc exp run -S entrainement.max_depth=16
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+Running stage 'evaluer':
+evaluation : {'f1': 0.8615, 'precision': 0.8889, 'recall': 0.8358}
+Ran experiment(s): sassy-limb
+> dvc exp run -S entrainement.n_estimators=600 -S entrainement.max_depth=20
+'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+Running stage 'evaluer':
+evaluation : {'f1': 0.8593, 'precision': 0.876, 'recall': 0.8433}
+Ran experiment(s): seely-mash
+
+> dvc exp show --only-changed --drop Created
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+  Experiment                     f1   precision   recall   entrainement.n_estimators   entrainement.max_depth   models\model.pkl                  
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+  workspace                  0.8593       0.876   0.8433   600                         20                       50308623d21ab07ace87fa81819f1da1  
+  main                       0.8306      0.9035   0.7687   100                         6                        200960ea7d5554785c545ea928d9e1b6  
+  ├── 2bb77c5 [seely-mash]   0.8593       0.876   0.8433   600                         20                       50308623d21ab07ace87fa81819f1da1  
+  ├── 6c4d462 [sassy-limb]   0.8615      0.8889   0.8358   100                         16                       2db179caddabe87a7f5c33cc8e3d68bb  
+  └── e5f9e4d [ready-goos]    0.856      0.8943   0.8209   100                         8                        68257b9e68c11208921c0a6595879380  
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+> dvc metrics diff HEAD
+Path                  Metric     HEAD    workspace    Change
+reports\metrics.json  f1         0.8306  0.8593       0.0287
+reports\metrics.json  precision  0.9035  0.876        -0.0275
+reports\metrics.json  recall     0.7687  0.8433       0.0746
+> nombre de commits Git avant/apres les experiences : 6 / 6

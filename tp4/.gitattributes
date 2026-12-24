@@ -1,0 +1,6 @@
+# fins de ligne LF partout : DVC calcule le md5 sur les octets bruts
+* text=auto eol=lf
+*.png binary
+*.pkl binary
+# sortie DVC non cachee (cache: false) : Git doit la rendre octet pour octet
+reports/metrics.json -text
