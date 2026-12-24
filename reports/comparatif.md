@@ -6,7 +6,7 @@
 | FLAML 60 s              | 0.8421   | 5 min        | 60 s          | 0 MAD | bonne (config + flaml.log)             | MLflow (a relancer)     |
 | Orange, Grad. Boosting  | non mesure (0.837 attendu) | ~45 min (prevu) | quelques s | 0 MAD | moyenne (matrice, ROC, pas de trace) | .pkcls non enregistre |
 | KNIME, meilleur modele  | 0.4904 (GBT) | ~45 min (prevu) | quelques s    | 0 MAD | moyenne (Scorer, pas d'historique)     | .knwf non exporte       |
-| KNIME, composant AutoML | non fait | -            | -             | 0 MAD | -                                      | non fait                |
+| KNIME, composant AutoML | non releve (GBT retenu) | ~10 min (prevu) | plusieurs min (sujet) | 0 MAD | moyenne (vue du composant)     | workflow models/knime-automl |
 
 Notes sur les mesures :
 

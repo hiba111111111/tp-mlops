@@ -4,7 +4,8 @@ Traces utilisées :
 
 - scripts `src/reference.py` et `src/automl.py`, journal `reports/flaml.log` ;
 - workflow Orange `workflows/TP5_tp1pour_orange.ows` (le sujet demande le nom `workflows/fraude-tp5.ows`) ;
-- workflow KNIME `C:\Users\Admin\knime-workspace\tp5-fraude`, enregistré avec ses données : les matrices et
+- workflow KNIME `tp5-fraude`, copié dans `workflows/knime/tp5-fraude` (original dans `C:\Users\Admin\knime-workspace`),
+  enregistré avec ses données : les matrices et
   statistiques ci-dessous sont lues dans les tables de sortie des trois Scorers ;
 - tableau `reports/comparatif.md`.
 
@@ -74,7 +75,11 @@ lues dans les réglages, sont les suivantes ; aucune n'a encore été testée :
   Chaque arbre ne voit alors que 2 des 4 variables pour toute sa construction, et une partie des arbres n'a pas
   `montant`.
 
-Le composant AutoML, le Workflow Writer et l'export `tp5-fraude.knwf` (étape 10) **n'ont pas été faits**.
+Étape 10 : le composant AutoML a été exécuté le 29/10 à 16 h 32. Le workflow de déploiement qu'il a produit via le
+Workflow Writer est rangé dans `models/knime-automl` : Normalizer Apply (PMML), Missing Value (Apply),
+**Gradient Boosted Trees Predictor** et Denormalizer, entre un Workflow Input et un Workflow Output. Le modèle retenu
+est donc un GBT. En revanche, `tp5-fraude` a été enregistré à 15 h 28, avant l'AutoML : le composant n'y figure pas, et
+son score n'est pas conservé. L'export `tp5-fraude.knwf` n'a pas été fait.
 
 ---
 
@@ -189,8 +194,9 @@ une quantité, et la colonne n'apparaît pas dans la liste *Target column*. Notr
 
 ## 5. Composant AutoML de KNIME et FLAML : qu'est-ce qui est automatisé, qu'est-ce qui reste à votre charge, quelle trace chacun laisse-t-il ?
 
-L'étape 10 (composant AutoML) n'a pas été exécutée. La comparaison s'appuie sur le sujet et sur la documentation
-du composant pour KNIME, et sur nos exécutions pour FLAML.
+Pour KNIME, la comparaison s'appuie sur le workflow de déploiement produit par le composant
+(`models/knime-automl`, modèle GBT) et sur la documentation du composant. Pour FLAML, elle s'appuie sur nos
+exécutions.
 
 | | Composant AutoML KNIME | FLAML |
 |---|---|---|
@@ -284,8 +290,8 @@ et le pipeline codé doit au moins l'égaler.
 | `workflows/fraude-tp5.ows` | présent sous le nom `workflows/TP5_tp1pour_orange.ows` ; à renommer ou copier |
 | `models/fraude-gb.pkcls` | **absent** : Save Model n'a pas de nom de fichier |
 | Captures Orange (Test and Score avant / après, matrice) | absentes du dépôt |
-| `tp5-fraude.knwf` | **non exporté** (le workflow existe dans `knime-workspace`) |
+| `tp5-fraude.knwf` | **non exporté** ; le dossier du workflow est copié dans `workflows/knime/tp5-fraude` |
 | Captures des trois Scorers KNIME | absentes ; Scorers #12 et #13 à reconfigurer (`First column = fraude`) |
-| Composant AutoML + Workflow Writer (`models/knime-automl`) | **non fait** (`data/knime-automl/` est vide) |
+| Composant AutoML + Workflow Writer (`models/knime-automl`) | fait : workflow de déploiement GBT dans `models/knime-automl` ; capture de la vue du composant et score manquants |
 | `reports/comparatif.md` | rempli avec les mesures disponibles |
 | Compte rendu | ce fichier |
